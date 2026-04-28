@@ -196,42 +196,68 @@ class TowerDefenseGame:
                     if event.button == 1:  # Left click
                         mouse_x, mouse_y = event.pos
                         
-                        # Check if clicking on a tower spot
-                        spot = self.map.get_spot_at_position(mouse_x, mouse_y)
+                        # Check if clicking on any button - if so, skip tower logic
+                        clicked_on_button = False
                         
-                        if spot is not None and self.game_state.selected_tower_type is not None:
-                            # Try to place a tower
-                            if self.map.is_spot_available(spot):
-                                tower_type = self.game_state.selected_tower_type
-                                tower_stats = TOWER_TYPES[tower_type]
-                                
-                                if self.game_state.gold >= tower_stats["cost"]:
-                                    # Create tower
-                                    tower = Tower(tower_type, spot)
-                                    self.towers.add(tower)
-                                    
-                                    # Deduct gold
-                                    self.game_state.spend_gold(tower_stats["cost"])
-                                    
-                                    # Occupy spot
-                                    self.map.occupy_spot(spot)
-                                    
-                                    # Deselect tower type
-                                    self.game_state.deselect_all()
-                        else:
-                            # Check if clicking on an existing tower
-                            clicked_tower = None
-                            for tower in self.towers:
-                                if tower.rect.collidepoint(mouse_x, mouse_y):
-                                    clicked_tower = tower
-                                    break
+                        # Check pause button
+                        if self.pause_button.rect.collidepoint(mouse_x, mouse_y):
+                            clicked_on_button = True
+                        
+                        # Check start wave button
+                        if self.start_wave_button.rect.collidepoint(mouse_x, mouse_y):
+                            clicked_on_button = True
+                        
+                        # Check tower selection buttons
+                        for button in self.tower_buttons:
+                            if button.rect.collidepoint(mouse_x, mouse_y):
+                                clicked_on_button = True
+                                break
+                        
+                        # Check upgrade and sell buttons (if tower is selected)
+                        if self.game_state.selected_tower is not None:
+                            if self.upgrade_button.rect.collidepoint(mouse_x, mouse_y):
+                                clicked_on_button = True
+                            if self.sell_button.rect.collidepoint(mouse_x, mouse_y):
+                                clicked_on_button = True
+                        
+                        # Only proceed with tower logic if not clicking on a button
+                        if not clicked_on_button:
+                            # Check if clicking on a tower spot
+                            spot = self.map.get_spot_at_position(mouse_x, mouse_y)
                             
-                            if clicked_tower is not None:
-                                # Select this tower
-                                self.game_state.select_tower(clicked_tower)
+                            if spot is not None and self.game_state.selected_tower_type is not None:
+                                # Try to place a tower
+                                if self.map.is_spot_available(spot):
+                                    tower_type = self.game_state.selected_tower_type
+                                    tower_stats = TOWER_TYPES[tower_type]
+                                    
+                                    if self.game_state.gold >= tower_stats["cost"]:
+                                        # Create tower
+                                        tower = Tower(tower_type, spot)
+                                        self.towers.add(tower)
+                                        
+                                        # Deduct gold
+                                        self.game_state.spend_gold(tower_stats["cost"])
+                                        
+                                        # Occupy spot
+                                        self.map.occupy_spot(spot)
+                                        
+                                        # Deselect tower type
+                                        self.game_state.deselect_all()
                             else:
-                                # Clicked on empty space, deselect
-                                self.game_state.deselect_all()
+                                # Check if clicking on an existing tower
+                                clicked_tower = None
+                                for tower in self.towers:
+                                    if tower.rect.collidepoint(mouse_x, mouse_y):
+                                        clicked_tower = tower
+                                        break
+                                
+                                if clicked_tower is not None:
+                                    # Select this tower
+                                    self.game_state.select_tower(clicked_tower)
+                                else:
+                                    # Clicked on empty space, deselect
+                                    self.game_state.deselect_all()
                 
                 # Right click to deselect
                 if event.type == pygame.MOUSEBUTTONDOWN:
