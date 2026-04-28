@@ -45,14 +45,14 @@ class TowerDefenseGame:
         # Main menu buttons
         self.start_button = Button(
             WIDTH // 2 - BUTTON_WIDTH // 2,
-            HEIGHT // 2 - 60,
+            HEIGHT // 2 + 50,
             BUTTON_WIDTH, BUTTON_HEIGHT,
             "Start Game",
             action=self._start_game
         )
         self.quit_button = Button(
             WIDTH // 2 - BUTTON_WIDTH // 2,
-            HEIGHT // 2 + 20,
+            HEIGHT // 2 + 110,
             BUTTON_WIDTH, BUTTON_HEIGHT,
             "Quit",
             action=self._quit_game
@@ -325,7 +325,7 @@ class TowerDefenseGame:
         
         # Title
         title_text = self.font_large.render("Tower Defense", True, (255, 255, 255))
-        title_rect = title_text.get_rect(center=(WIDTH // 2, HEIGHT // 4))
+        title_rect = title_text.get_rect(center=(WIDTH // 2, 100))
         self.screen.blit(title_text, title_rect)
         
         # Instructions
@@ -338,7 +338,7 @@ class TowerDefenseGame:
         
         for i, instruction in enumerate(instructions):
             text = self.font_small.render(instruction, True, (200, 200, 200))
-            text_rect = text.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 120 + i * 30))
+            text_rect = text.get_rect(center=(WIDTH // 2, 200 + i * 30))
             self.screen.blit(text, text_rect)
         
         # Buttons

@@ -52,19 +52,19 @@ VICTORY = 4
 # Enemy types
 ENEMY_TYPES = {
     "basic": {
-        "health": 100,
+        "health": 60,
         "speed": 1.5,
         "reward": 10,
         "color": RED
     },
     "fast": {
-        "health": 60,
+        "health": 40,
         "speed": 3.0,
         "reward": 15,
         "color": YELLOW
     },
     "tank": {
-        "health": 300,
+        "health": 180,
         "speed": 0.8,
         "reward": 30,
         "color": BROWN
@@ -76,9 +76,9 @@ TOWER_TYPES = {
     "basic": {
         "name": "Basic Tower",
         "cost": 50,
-        "damage": 10,
-        "range": 100,
-        "fire_rate": 1000,
+        "damage": 15,
+        "range": 120,
+        "fire_rate": 800,
         "color": BLUE,
         "upgrade_cost": 75,
         "max_level": 3
@@ -86,9 +86,9 @@ TOWER_TYPES = {
     "sniper": {
         "name": "Sniper Tower",
         "cost": 100,
-        "damage": 25,
+        "damage": 35,
         "range": 200,
-        "fire_rate": 2000,
+        "fire_rate": 1500,
         "color": GREEN,
         "upgrade_cost": 150,
         "max_level": 3
@@ -96,9 +96,9 @@ TOWER_TYPES = {
     "rapid": {
         "name": "Rapid Tower",
         "cost": 75,
-        "damage": 5,
-        "range": 80,
-        "fire_rate": 300,
+        "damage": 8,
+        "range": 100,
+        "fire_rate": 250,
         "color": YELLOW,
         "upgrade_cost": 100,
         "max_level": 3
@@ -121,7 +121,7 @@ BASE_POSITION = (780, 200)
 BASE_HEALTH = 20
 
 # Starting gold
-STARTING_GOLD = 150
+STARTING_GOLD = 200
 
 # Button sizes
 BUTTON_WIDTH = 100
